@@ -27,6 +27,49 @@ body {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    position: relative;
+    z-index: 0;
+}
+
+/* --- Animated Background Orbs --- */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-pink);
+    top: -100px;
+    left: -100px;
+}
+.orb-2 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-neon);
+    bottom: -200px;
+    right: -100px;
+    animation-duration: 25s;
+    animation-direction: alternate-reverse;
+}
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: #8833ff; /* Purple */
+    top: 40%;
+    left: 40%;
+    animation-duration: 30s;
+}
+
+@keyframes drift {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(50px, 50px) scale(1.2); }
 }
 
 #app {
