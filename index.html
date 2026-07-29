@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch & Guess</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="glass-panel">
+            <h1 class="glow-text">Sketch & Guess</h1>
+            <input type="text" id="username-input" placeholder="Enter your name" maxlength="15">
+            <button id="join-btn" class="neon-btn">Join Game</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="hidden">
+            
+            <!-- Left Panel: Leaderboard -->
+            <div id="players-panel" class="glass-panel">
+                <h2>Players</h2>
+                <ul id="players-list">
+                    <!-- Players will be injected here -->
+                </ul>
+            </div>
+
+            <!-- Center Panel: Canvas & Tools -->
+            <div id="canvas-panel">
+                <div id="game-header" class="glass-panel">
+                    <div id="timer">60</div>
+                    <div id="word-display">Waiting for players...</div>
+                </div>
+                
+                <div class="canvas-container glass-panel">
+                    <canvas id="drawing-board" width="800" height="600"></canvas>
+                    
+                    <!-- Word Selection Overlay -->
+                    <div id="word-selection-overlay" class="hidden">
+                        <div class="glass-panel" style="padding: 2rem; text-align: center;">
+                            <h2 style="margin-bottom: 1rem; color: var(--accent-neon);">Choose a word</h2>
+                            <div id="word-choices" style="display: flex; gap: 1rem; justify-content: center;">
+                                <!-- Buttons injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="overlay" class="hidden">
+                        <h2 id="overlay-text"></h2>
+                    </div>
+                </div>
+                
+                <div id="toolbar" class="glass-panel disabled">
+                    <div class="colors">
+                        <button class="color-btn active" style="background-color: #ffffff" data-color="#ffffff"></button>
+                        <button class="color-btn" style="background-color: #ff3366" data-color="#ff3366"></button>
+                        <button class="color-btn" style="background-color: #33ccff" data-color="#33ccff"></button>
+                        <button class="color-btn" style="background-color: #33ff99" data-color="#33ff99"></button>
+                        <button class="color-btn" style="background-color: #ffcc00" data-color="#ffcc00"></button>
+                        <button class="color-btn" style="background-color: #000000" data-color="#000000"></button>
+                    </div>
+                    <div class="brush-sizes">
+                        <button class="size-btn" data-size="5">S</button>
+                        <button class="size-btn active" data-size="10">M</button>
+                        <button class="size-btn" data-size="20">L</button>
+                    </div>
+                    <button id="clear-btn" class="neon-btn small-btn">Clear</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Chat -->
+            <div id="chat-panel" class="glass-panel">
+                <h2>Chat</h2>
+                <div id="chat-messages">
+                    <!-- Messages will be injected here -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your guess here...">
+                    <button id="send-btn" class="neon-btn small-btn">Send</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
