@@ -268,10 +268,10 @@ canvas.addEventListener('mousemove', (e) => {
     ctx.lineJoin = 'round';
     ctx.stroke();
 
-    // Emit to server
+    // Emit to server (normalized coordinates)
     socket.emit('draw', {
-        x: pos.x,
-        y: pos.y,
+        x: pos.x / canvas.width,
+        y: pos.y / canvas.height,
         color: currentStroke.color,
         size: currentStroke.size,
         type: 'line'
@@ -323,8 +323,8 @@ canvas.addEventListener('touchmove', (e) => {
     ctx.stroke();
 
     socket.emit('draw', {
-        x: pos.x,
-        y: pos.y,
+        x: pos.x / canvas.width,
+        y: pos.y / canvas.height,
         color: currentStroke.color,
         size: currentStroke.size,
         type: 'line'
@@ -343,14 +343,18 @@ function drawStroke(data) {
         ctx.beginPath(); // Reset path for next stroke
         return;
     }
-    ctx.lineTo(data.x, data.y);
+    // Denormalize coordinates
+    const realX = data.x * canvas.width;
+    const realY = data.y * canvas.height;
+    
+    ctx.lineTo(realX, realY);
     ctx.strokeStyle = data.color;
     ctx.lineWidth = data.size;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(data.x, data.y);
+    ctx.moveTo(realX, realY);
 }
 
 // Toolbar Logic

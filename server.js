@@ -17,9 +17,23 @@ const io = new Server(httpServer, {
 const rooms = {};
 
 const WORDS = [
-  'apple', 'banana', 'cat', 'dog', 'elephant', 'guitar', 'house', 'tree', 'car', 'sun',
-  'moon', 'star', 'mountain', 'river', 'computer', 'phone', 'pizza', 'hamburger', 'book', 'pencil',
-  'alien', 'astronaut', 'robot', 'spaceship', 'dragon', 'unicorn', 'magic', 'wizard', 'ghost', 'zombie'
+  // Animals
+  'cat', 'dog', 'elephant', 'lion', 'tiger', 'bear', 'wolf', 'fox', 'rabbit', 'deer',
+  'monkey', 'giraffe', 'zebra', 'kangaroo', 'penguin', 'dolphin', 'whale', 'shark', 'fish', 'octopus',
+  'spider', 'snake', 'turtle', 'frog', 'bird', 'eagle', 'owl', 'bat', 'butterfly', 'bee',
+  // Objects & Food
+  'apple', 'banana', 'orange', 'grape', 'strawberry', 'watermelon', 'pizza', 'hamburger', 'hotdog', 'taco',
+  'cake', 'icecream', 'cookie', 'donut', 'coffee', 'tea', 'milk', 'water', 'juice', 'soda',
+  'computer', 'phone', 'tablet', 'tv', 'camera', 'headphones', 'microphone', 'guitar', 'piano', 'drum',
+  'car', 'bus', 'train', 'airplane', 'helicopter', 'boat', 'ship', 'bicycle', 'motorcycle', 'scooter',
+  'house', 'building', 'castle', 'tent', 'bridge', 'road', 'tree', 'flower', 'grass', 'leaf',
+  'sun', 'moon', 'star', 'cloud', 'rain', 'snow', 'lightning', 'fire', 'water', 'earth',
+  // Random/Misc
+  'alien', 'astronaut', 'robot', 'spaceship', 'dragon', 'unicorn', 'magic', 'wizard', 'ghost', 'zombie',
+  'pirate', 'ninja', 'knight', 'king', 'queen', 'princess', 'prince', 'superhero', 'villain', 'monster',
+  'book', 'pencil', 'pen', 'paper', 'notebook', 'scissors', 'glue', 'ruler', 'eraser', 'backpack',
+  'shoe', 'sock', 'shirt', 'pants', 'hat', 'glove', 'scarf', 'jacket', 'coat', 'dress',
+  'chair', 'table', 'bed', 'sofa', 'lamp', 'clock', 'mirror', 'window', 'door', 'key'
 ];
 
 function createRoom(roomId) {

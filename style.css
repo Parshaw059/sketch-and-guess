@@ -437,26 +437,28 @@ body {
 @media (max-width: 650px) {
     /* Mobile Phones */
     body {
-        overflow: hidden; /* Prevent scrolling so it acts like a native app */
+        overflow: auto; /* Revert this so users can scroll if the screen is tiny */
     }
     
     #app {
-        height: 100vh;
+        height: auto;
+        min-height: 100vh;
         padding: 0;
-        align-items: stretch;
+        align-items: flex-start;
     }
 
     #game-screen {
         flex-direction: column;
-        height: 100vh;
+        height: auto;
         width: 100%;
         padding: 0.5rem;
         gap: 0.5rem;
     }
 
     #canvas-panel {
-        flex: 0 0 45vh; /* Force canvas to take exactly 45% of height */
-        min-height: unset;
+        flex: none;
+        height: 50vh; /* Force canvas to take 50% of viewport height */
+        min-height: 350px;
         order: -1; 
     }
 
