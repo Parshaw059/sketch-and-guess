@@ -317,15 +317,14 @@ io.on('connection', (socket) => {
       if (room.players.length === 0) {
         if(room.timer) clearInterval(room.timer);
         delete rooms[socket.roomId];
-      } else if (room.currentDrawer === socket.id) {
-         // Drawer left mid-turn
+      } else if (room.players.length < 2 && room.state !== 'waiting' && room.state !== 'gameover') {
+         // Not enough players to continue, end the game!
+         endGame(socket.roomId);
+      } else if (room.currentDrawer === socket.id && room.state !== 'waiting' && room.state !== 'gameover') {
+         // Drawer left mid-turn, but there are still enough players
          if(room.timer) clearInterval(room.timer);
          io.to(socket.roomId).emit('turnEnd', { word: room.currentWord, reason: 'Drawer disconnected' });
          setTimeout(() => startNextTurn(socket.roomId), 5000);
-      } else if (room.players.length < 2) {
-         room.state = 'waiting';
-         if(room.timer) clearInterval(room.timer);
-         io.to(socket.roomId).emit('gameWaiting');
       }
     }
   });

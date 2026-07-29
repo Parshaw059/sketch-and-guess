@@ -188,7 +188,7 @@ function setupSocketListeners() {
                 startVelocity: 30,
                 origin: { x: 0.5, y: 0.4 }, // Center of the screen (behind the text)
                 colors: ['#ff3366', '#33ccff', '#33ff99', '#ffcc00'],
-                zIndex: 60 // Puts it behind the glass panel (z-index: 100) but above the dark background (z-index: 50)
+                zIndex: 5001 // Puts it behind the glass panel (5002) but above overlay bg (5000)
             });
             
             if (Date.now() < end) {
