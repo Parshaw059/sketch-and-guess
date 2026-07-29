@@ -16,6 +16,9 @@ const overlay = document.getElementById('overlay');
 const overlayText = document.getElementById('overlay-text');
 const wordSelectionOverlay = document.getElementById('word-selection-overlay');
 const wordChoicesDiv = document.getElementById('word-choices');
+const gameOverOverlay = document.getElementById('game-over-overlay');
+const winnerName = document.getElementById('winner-name');
+const winnerScore = document.getElementById('winner-score');
 const toolbar = document.getElementById('toolbar');
 const colorBtns = document.querySelectorAll('.color-btn');
 const sizeBtns = document.querySelectorAll('.size-btn');
@@ -85,6 +88,7 @@ function setupSocketListeners() {
     });
 
     socket.on('choosingStart', (data) => {
+        gameOverOverlay.classList.add('hidden');
         overlay.classList.add('hidden');
         ctx.clearRect(0, 0, canvas.width, canvas.height); // clear canvas visually
         
@@ -153,8 +157,51 @@ function setupSocketListeners() {
     });
 
     socket.on('gameWaiting', () => {
+        gameOverOverlay.classList.add('hidden');
         wordDisplay.innerText = 'Waiting for more players...';
         overlay.classList.add('hidden');
+        
+        // Reset all local player scores for the next game
+        document.querySelectorAll('.player-score').forEach(el => el.innerText = '0');
+    });
+
+    socket.on('gameOver', (data) => {
+        overlay.classList.add('hidden');
+        wordSelectionOverlay.classList.add('hidden');
+        toolbar.classList.add('disabled');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        gameOverOverlay.classList.remove('hidden');
+        winnerName.innerText = `${data.winner} WINS!`;
+        winnerScore.innerText = `With ${data.score} points`;
+        
+        // Update the player list with final scores
+        updatePlayers(data.players, null);
+    
+        // Fireworks!
+        const duration = 8 * 1000;
+        const end = Date.now() + duration;
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff3366', '#33ccff', '#33ff99', '#ffcc00'],
+                zIndex: 1000
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff3366', '#33ccff', '#33ff99', '#ffcc00'],
+                zIndex: 1000
+            });
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
     });
 
     socket.on('draw', (strokeData) => {

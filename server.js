@@ -45,6 +45,7 @@ function createRoom(roomId) {
     revealedIndices: [],
     timeLeft: 0,
     timer: null,
+    wordsPlayed: 0,
     state: 'waiting', // waiting, choosing, drawing, gameover
     strokes: []
   };
@@ -74,6 +75,12 @@ function startGame(roomId) {
 function startNextTurn(roomId) {
   const room = rooms[roomId];
   
+  if (room.wordsPlayed >= 10) {
+      endGame(roomId);
+      return;
+  }
+  room.wordsPlayed++;
+
   // Clear canvas for next turn
   room.strokes = [];
   io.to(roomId).emit('clearCanvas');
@@ -105,6 +112,36 @@ function startNextTurn(roomId) {
       startDrawingTurn(roomId, room.wordChoices[0]); // auto-pick
     }
   }, 1000);
+}
+
+function endGame(roomId) {
+  const room = rooms[roomId];
+  room.state = 'gameover';
+  if (room.timer) clearInterval(room.timer);
+
+  // Sort players by score
+  const sortedPlayers = [...room.players].sort((a,b) => b.score - a.score);
+  const winner = sortedPlayers[0];
+  
+  io.to(roomId).emit('gameOver', {
+      winner: winner ? winner.username : 'No one',
+      score: winner ? winner.score : 0,
+      players: sortedPlayers
+  });
+
+  // Reset for next game after 10 seconds
+  setTimeout(() => {
+      if (rooms[roomId]) {
+          rooms[roomId].wordsPlayed = 0;
+          rooms[roomId].players.forEach(p => p.score = 0);
+          rooms[roomId].state = 'waiting';
+          io.to(roomId).emit('gameWaiting');
+          
+          if (rooms[roomId].players.length >= 2) {
+              startGame(roomId);
+          }
+      }
+  }, 10000);
 }
 
 function startDrawingTurn(roomId, selectedWord) {

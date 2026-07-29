@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
     <link rel="icon" href="/logo.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
 <body>
     <div id="app">
@@ -51,6 +52,16 @@
 
                     <div id="overlay" class="hidden">
                         <h2 id="overlay-text"></h2>
+                    </div>
+
+                    <!-- Game Over Overlay -->
+                    <div id="game-over-overlay" class="hidden">
+                        <div class="glass-panel" style="padding: 3rem; text-align: center; z-index: 100;">
+                            <h1 class="glow-text" style="font-size: 3rem; margin-bottom: 1rem;">Game Over!</h1>
+                            <h2 id="winner-name" style="color: var(--accent-green); font-size: 2.5rem; margin-bottom: 0.5rem;"></h2>
+                            <p id="winner-score" style="font-size: 1.5rem; color: #fff;"></p>
+                            <p style="margin-top: 2rem; color: var(--text-secondary);">Starting new game soon...</p>
+                        </div>
                     </div>
                 </div>
                 
