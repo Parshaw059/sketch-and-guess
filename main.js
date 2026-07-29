@@ -148,6 +148,8 @@ function setupSocketListeners() {
         overlayText.innerText = `The word was: ${data.word}`;
         isDrawer = false;
         toolbar.classList.add('disabled');
+        // Instantly refresh/clear the board for all users
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
     });
 
     socket.on('gameWaiting', () => {
