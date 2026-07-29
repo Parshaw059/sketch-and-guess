@@ -178,26 +178,19 @@ function setupSocketListeners() {
         // Update the player list with final scores
         updatePlayers(data.players, null);
     
-        // Fireworks!
+        // Fireworks behind the name!
         const duration = 8 * 1000;
         const end = Date.now() + duration;
         (function frame() {
             confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0 },
+                particleCount: 15,
+                spread: 360,
+                startVelocity: 30,
+                origin: { x: 0.5, y: 0.4 }, // Center of the screen (behind the text)
                 colors: ['#ff3366', '#33ccff', '#33ff99', '#ffcc00'],
-                zIndex: 1000
+                zIndex: 60 // Puts it behind the glass panel (z-index: 100) but above the dark background (z-index: 50)
             });
-            confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1 },
-                colors: ['#ff3366', '#33ccff', '#33ff99', '#ffcc00'],
-                zIndex: 1000
-            });
+            
             if (Date.now() < end) {
                 requestAnimationFrame(frame);
             }
