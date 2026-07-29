@@ -178,6 +178,11 @@ function setupSocketListeners() {
         const li = document.getElementById(`player-${data.playerId}`);
         if(li) li.classList.add('guessed');
     });
+
+    socket.on('scoreUpdate', (data) => {
+        const el = document.querySelector(`#player-${data.playerId} .player-score`);
+        if(el) el.innerText = data.score;
+    });
 }
 
 // UI Updaters

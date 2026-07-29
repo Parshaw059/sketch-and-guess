@@ -219,6 +219,17 @@ io.on('connection', (socket) => {
           score: player.score
         });
 
+        // Award points to the drawer as well
+        const drawer = room.players.find(p => p.id === room.currentDrawer);
+        if (drawer) {
+            const drawerPoints = Math.floor(points / 2);
+            drawer.score += drawerPoints;
+            io.to(socket.roomId).emit('scoreUpdate', {
+                playerId: drawer.id,
+                score: drawer.score
+            });
+        }
+
         // Check if all non-drawers have guessed
         const allGuessed = room.players.every(p => p.id === room.currentDrawer || p.hasGuessed);
         if (allGuessed) {
