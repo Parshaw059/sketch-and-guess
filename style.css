@@ -405,3 +405,53 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255,255,255,0.4);
 }
+
+/* --- Responsive Design --- */
+@media (max-width: 900px) {
+    body {
+        overflow: auto;
+    }
+    
+    #app {
+        height: auto;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        align-items: flex-start;
+    }
+
+    #game-screen {
+        flex-direction: column;
+        height: auto;
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    #canvas-panel {
+        height: 50vh;
+        min-height: 400px;
+        order: -1; /* Put canvas at the top on mobile */
+    }
+
+    #game-header {
+        padding: 0.8rem;
+        font-size: 1.2rem;
+    }
+
+    #timer {
+        font-size: 1.5rem;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    #chat-panel {
+        height: 400px;
+    }
+
+    #players-panel {
+        height: 250px;
+    }
+}

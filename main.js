@@ -283,6 +283,54 @@ canvas.addEventListener('mouseout', () => {
     }
 });
 
+// Touch Events for Mobile
+function getTouchPos(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return {
+        x: (evt.touches[0].clientX - rect.left) * scaleX,
+        y: (evt.touches[0].clientY - rect.top) * scaleY
+    };
+}
+
+canvas.addEventListener('touchstart', (e) => {
+    if (!isDrawer) return;
+    e.preventDefault(); // Prevent scrolling while drawing
+    isDrawing = true;
+    const pos = getTouchPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+}, {passive: false});
+
+canvas.addEventListener('touchmove', (e) => {
+    if (!isDrawing || !isDrawer) return;
+    e.preventDefault();
+    const pos = getTouchPos(e);
+    
+    ctx.lineTo(pos.x, pos.y);
+    ctx.strokeStyle = currentStroke.color;
+    ctx.lineWidth = currentStroke.size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    socket.emit('draw', {
+        x: pos.x,
+        y: pos.y,
+        color: currentStroke.color,
+        size: currentStroke.size,
+        type: 'line'
+    });
+}, {passive: false});
+
+canvas.addEventListener('touchend', (e) => {
+    if(!isDrawer) return;
+    e.preventDefault();
+    isDrawing = false;
+    socket.emit('draw', { type: 'end' });
+}, {passive: false});
+
 function drawStroke(data) {
     if (data.type === 'end') {
         ctx.beginPath(); // Reset path for next stroke
